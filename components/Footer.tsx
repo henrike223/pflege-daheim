@@ -6,6 +6,7 @@ export function Footer() {
     <footer className="foot">
       <div className="container foot__grid">
         <div className="foot__brand">
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG-Logo, keine Optimierung nötig */}
           <img src="/logo.svg" alt="Pflege daHEIM, Ambulante Pflegedienste Kathrin Rulfs" width={780} height={172} />
           <p>
             {firma.name}

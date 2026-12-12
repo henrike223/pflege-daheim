@@ -6,13 +6,13 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { firma, nav } from "@/content/site";
 
 export function Header() {
-  const [open, setOpen] = useState(false);
+  // Das Menü gehört zu der Seite, auf der es geöffnet wurde: nach einem Seitenwechsel ist es zu.
+  const [openOn, setOpenOn] = useState<string | null>(null);
   const path = usePathname();
+  const open = openOn === path;
   const reduce = useReducedMotion();
   const panel = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => setOpen(false), [path]);
 
   useEffect(() => {
     if (!open) return;
@@ -21,7 +21,7 @@ export function Header() {
     panel.current?.querySelector<HTMLElement>("a")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpen(false);
+        setOpenOn(null);
         toggle.current?.focus();
       }
       if (e.key === "Tab" && panel.current) {
@@ -48,6 +48,7 @@ export function Header() {
     <header className="bar-wrap">
       <div className="bar">
         <Link href="/" className="bar__logo" aria-label="Pflege daHEIM, zur Startseite">
+          {/* eslint-disable-next-line @next/next/no-img-element -- SVG-Logo, keine Optimierung nötig */}
           <img src="/logo.svg" alt="" width={780} height={172} />
         </Link>
         <a className="bar__tel" href={firma.telefonHref}>
@@ -62,7 +63,7 @@ export function Header() {
           className="bar__menu"
           aria-expanded={open}
           aria-controls="menu"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => setOpenOn(open ? null : path)}
         >
           <span>{open ? "Schließen" : "Menü"}</span>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

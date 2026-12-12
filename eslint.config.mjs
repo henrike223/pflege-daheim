@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Hilfsskripte für Logo und Vorschaubild, laufen nur lokal mit Node
+    "tools/**",
   ]),
 ]);
 
