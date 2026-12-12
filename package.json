@@ -9,17 +9,24 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource-variable/rethink-sans": "^5.3.1",
+    "framer-motion": "^15.0.2",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@fontsource/grenze-gotisch": "^5.3.1",
+    "@fontsource/tinos": "^5.3.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "opentype.js": "^2.0.2",
+    "puppeteer-core": "^26.1.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
