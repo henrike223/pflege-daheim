@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false }, // Entwurf: erst nach Freigabe indexieren [TODO]
 };
 
-export const viewport: Viewport = { themeColor: "#861D21" };
+export const viewport: Viewport = { themeColor: "#B81B27" };
 
 const localBusiness = {
   "@context": "https://schema.org",
