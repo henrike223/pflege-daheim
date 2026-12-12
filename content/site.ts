@@ -202,7 +202,7 @@ export const bewertungen: Bewertung[] = [
     sterne: 5,
   },
   {
-    auszug: "Ein super Team, immer freundlich und kompetent. Die Mitarbeiter *innen haben meiner Frau sehr geholfen.",
+    auszug: "Diesen Pflegedienst kann man nur empfehlen. Ein super Team, immer freundlich und kompetent.",
     name: "Hans W.",
     datum: "Juni 2026",
     sterne: 5,

@@ -100,6 +100,84 @@ a:hover { color: var(--color-accent-deep); }
 .section__head p { color: var(--color-ink-2); max-width: 46ch; }
 @media (max-width: 60rem) { .section__head { grid-template-columns: minmax(0, 1fr); margin-bottom: var(--space-xl); } }
 
+/* Rote Fläche: nur Zwei Wege und Karriere */
+.on-field { background: var(--color-field); color: var(--color-field-ink); }
+.on-field h2, .on-field h3, .on-field a:not(.btn) { color: var(--color-field-ink); }
+.on-field .lead { color: var(--color-field-ink); }
+
+/* Zwei Wege */
+.ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
+.way { display: grid; align-content: start; justify-items: start; gap: var(--space-md); padding: var(--space-2xl) var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.way h2 { font-size: var(--text-display-s); line-height: 1.05; }
+.way p { max-width: 34ch; font-size: var(--text-lead); line-height: 1.5; color: var(--color-ink-2); }
+.way--field { background: var(--color-field); }
+.way--field p { color: var(--color-field-ink); }
+.way .btn { margin-top: var(--space-sm); }
+@media (max-width: 60rem) { .ways { grid-template-columns: minmax(0, 1fr); } .way { padding: var(--space-xl) var(--space-lg); } }
+
+/* Leitsatz */
+.motto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl) var(--gap-columns); align-items: center; }
+.motto__photo { margin: 0; }
+.motto__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-card); }
+.motto__text { display: grid; justify-items: start; gap: var(--space-lg); }
+.motto h2 { max-width: 14ch; }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
+.checks li { position: relative; padding-left: var(--space-xl); color: var(--color-ink); }
+.checks li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 1.1em; height: 1.1em; border-radius: var(--radius-pill); background: var(--color-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E") center / 70% no-repeat; }
+@media (max-width: 60rem) { .motto { grid-template-columns: minmax(0, 1fr); } .motto__photo img { aspect-ratio: 3 / 2; } }
+
+/* Leistungs-Zeilen */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-rule); }
+.rows li { border-bottom: 1px solid var(--color-rule); }
+.row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xs) var(--gap-columns); padding: var(--space-lg) 0; color: var(--color-ink); text-decoration: none; transition: color var(--dur-short) var(--ease-out), padding var(--dur-short) var(--ease-out); }
+.row:hover { color: var(--color-accent); padding-left: var(--space-sm); }
+.row:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: 4px; }
+.row__title { font: 700 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.01em; }
+.row__text { color: var(--color-ink-2); }
+.rows__more { margin-top: var(--space-xl); }
+@media (max-width: 40rem) { .row { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .row:hover { padding-left: 0; } }
+
+/* Ablauf */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); counter-reset: none; }
+.step { display: grid; align-content: start; gap: var(--space-sm); padding-top: var(--space-lg); border-top: 2px solid var(--color-ink); }
+.step__num { font: 700 var(--text-3xl)/1 var(--font-display); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.step p { color: var(--color-ink-2); }
+.steps__call { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-2xl); color: var(--color-ink-2); }
+@media (max-width: 60rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .steps { grid-template-columns: minmax(0, 1fr); } }
+
+/* Karriere */
+.career { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--gap-columns); padding: var(--space-3xl) var(--space-2xl) var(--space-2xl); border-radius: var(--radius-card); }
+.career__text { display: grid; justify-items: start; gap: var(--space-lg); align-content: start; }
+.career h2 { font-size: var(--text-display-s); line-height: 1.05; }
+.career__jobs { list-style: none; margin: 0; padding: 0; align-self: end; border-top: 1px solid color-mix(in oklab, var(--color-field-ink) 40%, transparent); }
+.career__jobs li { border-bottom: 1px solid color-mix(in oklab, var(--color-field-ink) 40%, transparent); }
+.career__jobs a { display: block; padding: var(--space-md) 0; font: 700 var(--text-title)/1.25 var(--font-display); text-decoration: none; transition: padding var(--dur-short) var(--ease-out); }
+.career__jobs a:hover { padding-left: var(--space-sm); text-decoration: underline; text-underline-offset: 0.2em; }
+.career__photo { grid-column: 1 / -1; margin: var(--space-lg) 0 0; }
+.career__photo img { width: 100%; aspect-ratio: 900 / 270; object-fit: cover; border-radius: var(--radius-input); }
+@media (max-width: 60rem) { .career { grid-template-columns: minmax(0, 1fr); padding: var(--space-2xl) var(--space-lg) var(--space-lg); } }
+@media (prefers-reduced-motion: reduce) { .career__jobs a:hover { padding-left: 0; } }
+
+/* Bewertungen */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.quote { display: grid; align-content: start; gap: var(--space-md); margin: 0; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+.quote__stars { color: var(--color-accent); letter-spacing: 0.1em; }
+.quote blockquote { margin: 0; font: 500 var(--text-lg)/1.45 var(--font-display); color: var(--color-ink); }
+.quote figcaption { color: var(--color-ink-2); font-size: var(--text-sm); }
+@media (max-width: 60rem) { .quotes { grid-template-columns: minmax(0, 1fr); } }
+
+/* Kontakt */
+.contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl) var(--gap-columns); align-items: start; }
+.contact h2 { font-size: var(--text-display-s); line-height: 1.05; max-width: 10ch; }
+.contact__info { display: grid; justify-items: start; gap: var(--space-sm); color: var(--color-ink-2); }
+.contact__info a:not(.btn) { color: var(--color-ink); }
+.contact__tel { font: 700 var(--text-2xl)/1.1 var(--font-display); text-decoration: none; }
+.contact__tel:hover { color: var(--color-accent); }
+.contact__info .btn { margin-top: var(--space-sm); }
+@media (max-width: 60rem) { .contact { grid-template-columns: minmax(0, 1fr); } }
+
 /* Reveal (Stufe 2): sichtbar ohne JS, gestaffelt über --i */
 .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
