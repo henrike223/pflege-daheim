@@ -130,7 +130,7 @@ export const ablauf = [
   { titel: "Sie rufen an", text: "Schildern Sie uns Ihre Lage, gern auch als Angehörige." },
   { titel: "Wir lernen uns kennen", text: "Bei Ihnen zu Hause, in Ruhe und ohne Zeitdruck." }, // [TODO: Ablauf Erstbesuch mit Kundin bestätigen]
   { titel: "Wir planen gemeinsam", text: "Ihre Gewohnheiten und Wünsche gehören in den Pflegeplan." },
-  { titel: "Wir kommen", text: "Zuverlässig, auch am Wochenende und an Feiertagen." },
+  { titel: "Die Pflege beginnt", text: "Wir kommen zu den vereinbarten Zeiten, auch am Wochenende und an Feiertagen." },
 ];
 
 export const grundsaetze = [
