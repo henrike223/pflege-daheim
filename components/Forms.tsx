@@ -87,7 +87,7 @@ export function KontaktForm() {
         <input id="k-kontakt" name="kontakt" type="text" autoComplete="email" required />
       </Field>
       <Field id="k-anliegen" label="Ihr Anliegen">
-        <textarea id="k-anliegen" name="anliegen" rows={5} required />
+        <textarea id="k-anliegen" name="anliegen" rows={3} required />
       </Field>
       <Pflichtteil id="k" />
       <button className="btn" type="submit" aria-busy={status.state === "sending"} disabled={status.state === "sending"}>
@@ -101,6 +101,7 @@ export function KontaktForm() {
 export function BewerbungForm() {
   const { status, onSubmit } = useSubmit("/api/bewerbung");
   const [stelle, setStelle] = useState("");
+  const [datei, setDatei] = useState("");
   useEffect(() => {
     const read = () => {
       const s = new URLSearchParams(window.location.search).get("stelle");
@@ -111,11 +112,11 @@ export function BewerbungForm() {
     return () => window.removeEventListener("popstate", read);
   }, []);
   return (
-    <form className="form" onSubmit={onSubmit} aria-labelledby="form-bewerbung" encType="multipart/form-data">
+    <form className="form" onSubmit={onSubmit} onReset={() => setDatei("")} aria-labelledby="form-bewerbung" encType="multipart/form-data">
       <h2 id="form-bewerbung" className="form__title">
         Kurzbewerbung
       </h2>
-      <p className="form__intro">Name und Telefon genügen. Einen Lebenslauf können Sie gern mitschicken.</p>
+      <p className="form__intro">Name und Telefon genügen.</p>
       <Field id="b-name" label="Ihr Name">
         <input id="b-name" name="name" type="text" autoComplete="name" required />
       </Field>
@@ -140,9 +141,28 @@ export function BewerbungForm() {
           <option value="initiativ">Initiativbewerbung</option>
         </select>
       </Field>
-      <Field id="b-datei" label="Lebenslauf" hint="(freiwillig, PDF oder Bild, bis 5 MB)">
-        <input id="b-datei" name="datei" type="file" accept=".pdf,image/jpeg,image/png" />
-      </Field>
+      <div className="field">
+        <span className="field__label" id="b-datei-l">
+          Lebenslauf <span className="field__hint">(freiwillig, PDF oder Bild, bis 5 MB)</span>
+        </span>
+        <div className="file">
+          <input
+            id="b-datei"
+            className="file__input"
+            name="datei"
+            type="file"
+            accept=".pdf,image/jpeg,image/png"
+            aria-labelledby="b-datei-l b-datei-btn b-datei-name"
+            onChange={(e) => setDatei(e.target.files?.[0]?.name ?? "")}
+          />
+          <label htmlFor="b-datei" id="b-datei-btn" className="btn btn--quiet btn--small">
+            Datei auswählen
+          </label>
+          <span id="b-datei-name" className="file__name">
+            {datei || "Keine Datei ausgewählt"}
+          </span>
+        </div>
+      </div>
       <Field id="b-text" label="Nachricht" hint="(freiwillig)">
         <textarea id="b-text" name="nachricht" rows={3} />
       </Field>

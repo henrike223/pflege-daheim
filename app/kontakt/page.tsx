@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/PageHead";
 import { KontaktForm } from "@/components/Forms";
 import { MapConsent } from "@/components/MapConsent";
 import { Breadcrumb } from "@/components/JsonLd";
@@ -15,11 +14,13 @@ export default function Kontakt() {
   return (
     <>
       <Breadcrumb name="Kontakt" path="/kontakt" />
-      <PageHead titel="Wir sind für Sie da." lead="Rufen Sie uns an oder schreiben Sie uns. Gern auch, wenn Sie für einen Angehörigen fragen." />
-
-      <section className="section section--top container" aria-label="Kontaktwege">
+      <section className="phead container" aria-labelledby="page-title">
         <div className="contactpage">
-          <div className="contactpage__info" data-reveal>
+          <div className="contactpage__info">
+            <div className="phead__text">
+              <h1 id="page-title">Wir sind für Sie da.</h1>
+              <p className="lead">Rufen Sie an oder schreiben Sie uns, gern auch für Angehörige.</p>
+            </div>
             <a className="contact__tel" href={firma.telefonHref}>
               {firma.telefon}
             </a>
@@ -54,7 +55,7 @@ export default function Kontakt() {
               </div>
             </dl>
           </div>
-          <div data-reveal>
+          <div>
             <KontaktForm />
           </div>
         </div>
@@ -62,7 +63,7 @@ export default function Kontakt() {
 
       <section className="section container" aria-labelledby="anfahrt">
         <h2 id="anfahrt" className="anfahrt__title" data-reveal>
-          So finden Sie uns
+          Bangsteder Kirchstraße 12, Ihlowerfehn
         </h2>
         <MapConsent />
       </section>

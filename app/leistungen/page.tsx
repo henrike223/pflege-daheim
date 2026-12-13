@@ -30,7 +30,7 @@ export default function Leistungen() {
         }}
       />
       <PageHead
-        titel="Unsere Leistungen"
+        titel="Von der Körperpflege bis zur Palliativpflege"
         lead="Wir begleiten Sie und Ihre Angehörigen in allen Fragen der häuslichen Pflege. Vertragspartner der Kranken- und Pflegekassen, vertreten durch den Berufsverband bpa."
         foto={fotos.haendeHalten}
       >
@@ -49,11 +49,15 @@ export default function Leistungen() {
         </ul>
       </nav>
 
-      <div className="container services">
+      <section className="container" aria-labelledby="im-einzelnen">
+        <h2 id="im-einzelnen" className="visually-hidden">
+          Leistungen im Einzelnen
+        </h2>
+      <div className="services">
         {leistungen.map((l) => (
-          <section key={l.id} id={l.id} className="service" aria-labelledby={`${l.id}-t`}>
+          <article key={l.id} id={l.id} className="service" aria-labelledby={`${l.id}-t`}>
             <div className="service__head" data-reveal>
-              <h2 id={`${l.id}-t`}>{l.titel}</h2>
+              <h3 id={`${l.id}-t`}>{l.titel}</h3>
               <p>{l.kurz}</p>
             </div>
             <div data-reveal style={i(1)}>
@@ -64,9 +68,10 @@ export default function Leistungen() {
               </ul>
               {l.hinweis && <p className="service__note">{l.hinweis}</p>}
             </div>
-          </section>
+          </article>
         ))}
       </div>
+      </section>
 
       <section className="section container" aria-labelledby="schwerpunkte">
         <div className="split">

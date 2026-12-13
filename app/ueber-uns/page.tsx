@@ -6,6 +6,7 @@ import { CallBand } from "@/components/CallBand";
 import { Breadcrumb } from "@/components/JsonLd";
 import { firma, fotos, grundsaetze } from "@/content/site";
 import { konzept } from "@/content/konzept";
+import { Accordion } from "@/components/Accordion";
 
 export const metadata: Metadata = {
   title: "Über uns",
@@ -24,6 +25,7 @@ export default function UeberUns() {
         titel="Mit Menschen für Menschen"
         lead="Wir helfen kranken und pflegebedürftigen Menschen, in ihrer vertrauten Umgebung zu leben. Das stärkt die Eigenständigkeit und entlastet die Angehörigen."
         foto={fotos.team}
+        breit
       />
 
       <section className="section container" aria-labelledby="grundsaetze">
@@ -32,83 +34,69 @@ export default function UeberUns() {
             Was uns leitet
           </h2>
         </div>
-        <div className="cards">
+        <ul className="rows">
           {grundsaetze.map((g, n) => (
-            <article key={g.titel} className="card" data-reveal style={i(n)}>
-              <h3>{g.titel}</h3>
-              <p>{g.text}</p>
-            </article>
+            <li key={g.titel} data-reveal style={i(n)}>
+              <div className="row row--static">
+                <h3 className="row__title">{g.titel}</h3>
+                <p className="row__text">{g.text}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       <section id="team" className="section section--tint" aria-labelledby="team-t">
         <div className="container split">
           <div data-reveal>
             <h2 id="team-t">Unser Team</h2>
-            <p className="lead">
-              Jede Mitarbeiterin ist zusätzlich geschult in der Pflege von Menschen mit chronischen Wunden und Fachkraft für Wundversorgung. Ein
-              weiterer Schwerpunkt ist die Pflege und Betreuung Schwerstkranker und ihrer Angehörigen.
-            </p>
+            <figure className="person">
+              <figcaption>
+                <strong>{firma.inhaberin}</strong>
+                <br />
+                Geschäftsführerin
+                <br />
+                <span className="todo">[TODO: Foto und zwei Sätze von Kathrin Rulfs]</span>
+              </figcaption>
+            </figure>
           </div>
-          <figure className="person" data-reveal style={i(1)}>
-            <div className="person__foto" data-slot>
-              <span>[TODO: Foto Kathrin Rulfs]</span>
-            </div>
-            <figcaption>
-              <strong>{firma.inhaberin}</strong>
-              <br />
-              Geschäftsführerin
-              <br />
-              <span className="todo">[TODO: zwei Sätze von Kathrin Rulfs über sich und den Dienst]</span>
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className="section container" aria-labelledby="angehoerige">
-        <div className="split">
-          <div data-reveal>
-            <h2 id="angehoerige">Treffen für pflegende Angehörige</h2>
-          </div>
-          <div className="prose" data-reveal style={i(1)}>
-            <p>
-              Als besonderen Service bieten wir ein regelmäßiges Treffen für pflegende Angehörige an. In entspannter Atmosphäre tauschen Sie
-              Erfahrungen aus und bekommen Hilfe bei der Bewältigung des Alltags.
-            </p>
-            <p className="todo">[TODO: Termin, Ort und Anmeldung zum Angehörigentreffen]</p>
-          </div>
-        </div>
-        <div className="split split--rule">
-          <div data-reveal>
-            <h2>Zusammenarbeit</h2>
-          </div>
-          <div className="prose" data-reveal style={i(1)}>
-            <p>
-              Wir arbeiten eng mit den behandelnden Ärztinnen und Ärzten zusammen und stimmen uns mit Gesundheitsdiensten und psychosozialen
-              Diensten ab. Auf Ihren Wunsch stellen wir den Kontakt zu Seelsorge, Pfarramt, Sozialarbeit oder der örtlichen Hospizgruppe her.
-            </p>
-          </div>
+          <ul className="rows" data-reveal style={i(1)}>
+            <li>
+              <div className="row row--static">
+                <h3 className="row__title">Fachkraft für Wundversorgung</h3>
+                <p className="row__text">Jede Mitarbeiterin ist dafür zusätzlich geschult.</p>
+              </div>
+            </li>
+            <li id="angehoerige">
+              <div className="row row--static">
+                <h3 className="row__title">Treffen für pflegende Angehörige</h3>
+                <p className="row__text">
+                  Erfahrungen austauschen und Hilfe für den Alltag bekommen. <span className="todo">[TODO: Termin, Ort, Anmeldung]</span>
+                </p>
+              </div>
+            </li>
+            <li>
+              <div className="row row--static">
+                <h3 className="row__title">Zusammenarbeit</h3>
+                <p className="row__text">Mit Ihren Ärzten und auf Wunsch mit Seelsorge, Sozialarbeit und Hospizgruppe.</p>
+              </div>
+            </li>
+          </ul>
         </div>
       </section>
 
       <section className="section container" aria-labelledby="gebiet">
-        <div className="area">
-          <div data-reveal>
-            <h2 id="gebiet">Hier sind wir unterwegs</h2>
-            <ul className="tags">
-              {firma.gebiet.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-            <p className="area__note">
-              Unser Büro: {firma.strasse}, {firma.plz} {firma.ort}-{firma.ortsteil}
-            </p>
-          </div>
-          <figure className="area__foto" data-reveal style={i(1)}>
-            <Image src={fotos.landschaft.src} width={fotos.landschaft.w} height={fotos.landschaft.h} alt={fotos.landschaft.alt} sizes="(min-width: 60rem) 700px, 100vw" />
-          </figure>
+        <div className="section__head">
+          <h2 id="gebiet" data-reveal>
+            Unterwegs in Ihlow, Aurich und Großefehn
+          </h2>
+          <p data-reveal style={i(1)}>
+            Unser Büro: {firma.strasse}, {firma.plz} {firma.ort}-{firma.ortsteil}
+          </p>
         </div>
+        <figure className="area__foto" data-reveal>
+          <Image src={fotos.landschaft.src} width={fotos.landschaft.w} height={fotos.landschaft.h} alt={fotos.landschaft.alt} sizes="(min-width: 82rem) 1184px, 100vw" />
+        </figure>
       </section>
 
       <section className="section container" aria-labelledby="konzept">
@@ -117,28 +105,10 @@ export default function UeberUns() {
             Unser Pflegekonzept
           </h2>
           <p data-reveal style={i(1)}>
-            Das ganze Konzept zum Nachlesen, Abschnitt für Abschnitt.
+            Zehn Abschnitte zum Aufklappen, vom Leitbild bis zur Zusammenarbeit.
           </p>
         </div>
-        <div className="accordion">
-          {konzept.map((k) => (
-            <details key={k.titel} className="acc">
-              <summary>{k.titel}</summary>
-              <div className="acc__body prose">
-                {k.absaetze.map((a) => (
-                  <p key={a.slice(0, 40)}>{a}</p>
-                ))}
-                {k.liste.length > 0 && (
-                  <ul>
-                    {k.liste.map((l) => (
-                      <li key={l}>{l}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </details>
-          ))}
-        </div>
+        <Accordion items={konzept} />
       </section>
 
       <CallBand />

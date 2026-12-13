@@ -26,6 +26,8 @@ export default function Home() {
             <br />
             daheim in Ihlow.
           </h1>
+        </div>
+        <div className="hero__side">
           <p className="lead">Ambulante Pflege in Ihlow, Aurich und Großefehn, rund um die Uhr erreichbar.</p>
           <div className="actions">
             <a className="btn" href={firma.telefonHref}>
@@ -85,7 +87,7 @@ export default function Home() {
         <div className="container">
           <div className="section__head">
             <h2 id="pflege" data-reveal>
-              Unsere Pflege
+              Was wir bei Ihnen zu Hause übernehmen
             </h2>
           </div>
           <ul className="rows">
@@ -127,7 +129,6 @@ export default function Home() {
           <a className="btn" href={firma.telefonHref}>
             {firma.telefon} anrufen
           </a>
-          <p>{firma.rufbereitschaft}</p>
         </div>
       </section>
 
@@ -160,7 +161,7 @@ export default function Home() {
       <section className="section container" aria-labelledby="stimmen">
         <div className="section__head">
           <h2 id="stimmen" data-reveal>
-            Das sagen Familien
+            Das steht bei Google
           </h2>
           <p data-reveal style={i(1)}>
             {bewertungSchnitt.wert} von 5 Sternen bei Google, aus {bewertungSchnitt.anzahl} Bewertungen.
@@ -191,23 +192,13 @@ export default function Home() {
       <section className="section section--tint" aria-labelledby="kontakt">
         <div className="container contact">
           <h2 id="kontakt" data-reveal>
-            Wir sind für Sie da.
+            Rufen Sie uns an.
           </h2>
           <div className="contact__info" data-reveal style={i(1)}>
             <a className="contact__tel" href={firma.telefonHref}>
               {firma.telefon}
             </a>
-            <p>
-              <a href={`mailto:${firma.email}`}>{firma.email}</a>
-            </p>
-            <p>
-              {firma.strasse}, {firma.plz} {firma.ort}
-            </p>
-            <p>
-              Büro {firma.buero}
-              <br />
-              {firma.rufbereitschaft}
-            </p>
+            <a href={`mailto:${firma.email}`}>{firma.email}</a>
             <Link className="btn btn--quiet" href="/kontakt">
               Zum Kontaktformular
             </Link>

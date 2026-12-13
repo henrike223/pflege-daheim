@@ -136,19 +136,19 @@ export const ablauf = [
 export const grundsaetze = [
   {
     titel: "Würde zuerst",
-    text: "Jeder Mensch hat das Recht, in Würde zu leben und zu sterben. Das leitet jeden Handgriff.",
+    text: "Jeder Mensch hat das Recht, in Würde zu leben und zu sterben.",
   },
   {
     titel: "Gast in Ihrem Zuhause",
-    text: "Wir stellen uns auf Ihr Zuhause und Ihr Umfeld ein, nicht umgekehrt.",
+    text: "Wir stellen uns auf Ihr Zuhause ein, nicht umgekehrt.",
   },
   {
     titel: "Gemeinsam planen",
-    text: "Gewohnheiten und Vorlieben fließen in die Pflegeplanung ein. Veränderungen besprechen wir behutsam.",
+    text: "Ihre Gewohnheiten gehören in die Pflegeplanung.",
   },
   {
     titel: "Vertraute Gesichter",
-    text: "Kontinuität in der Beziehung zu Ihren Pflegekräften gibt Sicherheit.",
+    text: "Kontinuität in der Pflege gibt Sicherheit.",
   },
 ];
 
@@ -165,29 +165,30 @@ export const stellen: Stelle[] = [
     id: "pflegefachkraft",
     titel: "Pflegefachkraft (m/w/d)",
     kurz: "Grund- und Behandlungspflege bei unseren Patientinnen und Patienten zu Hause.",
-    aufgaben: ["Grund- und Behandlungspflege nach ärztlicher Anordnung", "Pflegeplanung und Dokumentation", "Beratung von Angehörigen"],
-    profil: ["Examen als Pflegefachkraft", "[TODO: Führerschein, Stunden, Einsatzzeiten]"],
+    aufgaben: ["Grund- und Behandlungspflege", "Pflegeplanung und Dokumentation", "Beratung von Angehörigen"],
+    profil: ["Examen als Pflegefachkraft", "[TODO: Stunden, Führerschein]"],
   },
   {
     id: "pflegeassistenz",
     titel: "Pflegeassistenz (m/w/d)",
     kurz: "Unterstützung in der Grundpflege und im Alltag unserer Patienten.",
     aufgaben: ["Grundpflege", "Hilfen im Alltag", "Zusammenarbeit mit den Pflegefachkräften"],
-    profil: ["[TODO: Qualifikation, z. B. Pflegeassistenz oder Pflegehilfe]", "[TODO: Führerschein, Stunden, Einsatzzeiten]"],
+    profil: ["[TODO: Qualifikation]", "[TODO: Stunden, Führerschein]"],
   },
   {
     id: "pflegefachkraft-palliativ",
     titel: "Pflegefachkraft Palliativ (m/w/d)",
     kurz: "Pflege und Begleitung Schwerstkranker und ihrer Familien.",
-    aufgaben: ["Palliative Pflege zu Hause", "Begleitung in der letzten Lebensphase", "Abstimmung mit Ärzten und Hospizdiensten"],
-    profil: ["Examen als Pflegefachkraft", "[TODO: Palliative-Care-Weiterbildung erforderlich oder gewünscht?]"],
+    aufgaben: ["Palliative Pflege zu Hause", "Begleitung in der letzten Lebensphase", "Abstimmung mit Ärzten und Hospiz"],
+    profil: ["Examen als Pflegefachkraft", "[TODO: Palliative Care nötig?]"],
   },
 ];
 
+// Nur Belegbares aus dem Pflegekonzept (Mitarbeiter, Innerbetriebliche Kommunikation).
 export const vorteile = [
-  "Schulung zur Fachkraft für Wundversorgung",
-  "Regelmäßige Teamgespräche und kurze Wege zur Leitung",
-  "Ein festes Team im Landkreis Aurich",
+  { titel: "Schulung Wundversorgung", text: "Jede Mitarbeiterin wird zur Fachkraft für Wundversorgung geschult." },
+  { titel: "Regelmäßige Teamgespräche", text: "Partnerschaftlicher Umgang und Vertrauen zwischen Leitung und Team." },
+  { titel: "Kurze Wege", text: "Klare Abläufe und kurze Wege zur Pflegedienstleitung." },
 ];
 // [TODO: weitere Vorteile von der Kundin, z. B. Dienstwagen, Arbeitszeiten, Zuschläge]
 

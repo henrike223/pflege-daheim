@@ -42,7 +42,7 @@
   --radius-pill: 999px;
   --shadow-card: none;
   --tracking-display: -0.02em;
-  --text-hero: clamp(2.75rem, 4.5vw + 0.75rem, 5.25rem);
+  --text-hero: clamp(2.75rem, 5vw + 0.75rem, 5.75rem);
 }
 :root {
   --space-3xs: 2px;

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import type { CSSProperties } from "react";
 import { PageHead } from "@/components/PageHead";
 import { BewerbungForm } from "@/components/Forms";
@@ -42,6 +41,7 @@ export default function Karriere() {
         titel="Pflegen Sie mit uns."
         lead="Wir suchen Pflegefachkräfte, Pflegeassistenz und Pflegefachkräfte für die Palliativpflege im Landkreis Aurich."
         foto={fotos.dienstwagen}
+        breit
       >
         <a className="btn" href="#bewerben">
           Jetzt bewerben
@@ -52,41 +52,45 @@ export default function Karriere() {
       </PageHead>
 
       <section className="section container" aria-labelledby="warum">
-        <div className="split">
-          <div data-reveal>
-            <h2 id="warum">Warum daHEIM</h2>
-            <p className="lead">Ein festes Team im Landkreis Aurich und kurze Wege zur Leitung.</p>
-          </div>
-          <div data-reveal style={i(1)}>
-            <ul className="checks">
-              {vorteile.map((v) => (
-                <li key={v}>{v}</li>
-              ))}
-            </ul>
-            <p className="todo">[TODO: weitere Vorteile von der Kundin, z. B. Dienstwagen, Arbeitszeiten, Zuschläge, Bezahlung]</p>
-          </div>
+        <div className="section__head">
+          <h2 id="warum" data-reveal>
+            Geschult, im Team, mit kurzen Wegen
+          </h2>
+          <p data-reveal style={i(1)}>
+            Ein festes Team im Landkreis Aurich.
+          </p>
         </div>
+        <ul className="rows">
+          {vorteile.map((v, n) => (
+            <li key={v.titel} data-reveal style={i(n)}>
+              <div className="row row--static">
+                <h3 className="row__title">{v.titel}</h3>
+                <p className="row__text">{v.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p className="todo">[TODO: weitere Vorteile, z. B. Dienstwagen, Arbeitszeiten, Bezahlung]</p>
       </section>
 
       <section className="section section--tint" aria-labelledby="stellen">
         <div className="container">
           <div className="section__head">
             <h2 id="stellen" data-reveal>
-              Offene Stellen
+              Drei Stellen in Ihlow
             </h2>
           </div>
           <div className="jobs">
             {stellen.map((s, n) => (
               <article key={s.id} id={s.id} className="job" data-reveal style={i(n)} aria-labelledby={`${s.id}-t`}>
                 <h3 id={`${s.id}-t`}>{s.titel}</h3>
-                <p className="job__kurz">{s.kurz}</p>
-                <h4>Ihre Aufgaben</h4>
+                <h4>Aufgaben</h4>
                 <ul className="checks">
                   {s.aufgaben.map((a) => (
                     <li key={a}>{a}</li>
                   ))}
                 </ul>
-                <h4>Das bringen Sie mit</h4>
+                <h4>Sie bringen mit</h4>
                 <ul className="checks">
                   {s.profil.map((a) => (
                     <li key={a} className={a.startsWith("[TODO") ? "todo" : undefined}>
@@ -94,8 +98,8 @@ export default function Karriere() {
                     </li>
                   ))}
                 </ul>
-                <a className="btn btn--quiet" href={`?stelle=${s.id}#bewerben`}>
-                  Auf diese Stelle bewerben
+                <a className="btn btn--quiet" href={`?stelle=${s.id}#bewerben`} aria-label={`Als ${s.titel} bewerben`}>
+                  Bewerben
                 </a>
               </article>
             ))}
@@ -107,10 +111,7 @@ export default function Karriere() {
         <div className="apply">
           <div className="apply__side" data-reveal>
             <h2>Bewerben geht in einer Minute.</h2>
-            <p className="lead">Keine passende Stelle dabei? Wählen Sie Initiativbewerbung. Wir freuen uns über jede Pflegekraft aus der Region.</p>
-            <figure className="apply__foto">
-              <Image src={fotos.team.src} width={fotos.team.w} height={fotos.team.h} alt={fotos.team.alt} sizes="(min-width: 60rem) 480px, 100vw" />
-            </figure>
+            <p className="lead">Keine passende Stelle dabei? Wählen Sie Initiativbewerbung.</p>
           </div>
           <div data-reveal style={i(1)}>
             <BewerbungForm />
